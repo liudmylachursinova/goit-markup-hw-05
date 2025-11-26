@@ -496,6 +496,7 @@ padding: 0;
 .subscribe-form-email {
     background-color: transparent;
     border: 1px solid #fff;
+    color: #ffffff;
     border-radius: 4px;
     width: 264px;
     height: 40px;
@@ -510,7 +511,7 @@ padding: 0;
 }
 
 .subscribe-form-email::placeholder {
-    color: #fff;
+    color: #ffffff;
 }
 
 .subscribe-form-email:focus {
