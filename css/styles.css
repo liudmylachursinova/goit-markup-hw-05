@@ -562,7 +562,7 @@ padding: 0;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1); visibility 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1), visibility 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .backdrop.is-open {
@@ -580,6 +580,7 @@ padding: 0;
     box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 2px 1px 0 rgba(0, 0, 0, 0.2);
     background-color: #fcfcfc;
     border-radius: 4px;
+    padding: 72px 24px 24px;
     transform: translate(-50%, -50%);
     transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -599,9 +600,10 @@ padding: 0;
     justify-content: center;
     align-items: center;
     background-color: #e7e9fc;
-    border: 1px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0;
     border-radius: 50%;
-    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1), border 250ms cubic-bezier(0.4, 0, 0.2, 1), fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1), border 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modal-btn:hover,
@@ -612,6 +614,7 @@ padding: 0;
 
 .icon-modal {
     fill: #2e2f42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modal-btn:hover .icon-modal,
@@ -626,16 +629,16 @@ padding: 0;
     letter-spacing: 0.02em;
     text-align: center;
     color: #2e2f42;
-    padding-top: 72px;
     margin-bottom: 16px;
 }
 
 .modal-form {
     display: flex;
     flex-direction: column;
-    padding-left: 24px;
-    padding-right: 24px;
-    gap: 8px;
+}
+
+.modal-container {
+    margin-bottom: 8px;
 }
 
 input {
@@ -645,9 +648,10 @@ input {
 .modal-label {
     font-weight: 400;
     font-size: 12px;
-    line-height: 1.16667;
+    line-height: 1.17;
     letter-spacing: 0.04em;
     color: #8e8f99;
+    display: block;
     margin-bottom: 4px;
 }
 
@@ -682,14 +686,19 @@ input {
     top: 50%;
     transform: translateY(-50%);
     fill: #2e2f42;
+    transition: fill 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-container-textarea {
+    margin-bottom: 16px;
 }
 
 .modal-textarea {
     width: 100%;
     height: 120px;
     resize: none;
-    padding-top: 8px;
-    padding-left: 16px;
+    padding: 8px 16px;
+    color: rgba(46, 47, 66, 0.4);
     border: 1px solid rgba(46, 47, 66, 0.4);
     border-radius: 4px;
     background-color: transparent;
@@ -698,10 +707,15 @@ input {
     font-size: 12px;
     line-height: 1.17;
     letter-spacing: 0.04em;
+    transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.temodal-textarea::placeholder {
+.modal-textarea::placeholder {
     color: rgba(46, 47, 66, 0.4);
+}
+
+.modal-textarea:focus {
+    border-color: #4D5AE5;
 }
 
 .modal-checkbox {
@@ -756,7 +770,7 @@ color: #8e8f99;
     display: block;
     margin-left: auto;
     margin-right: auto;
-    width: 169px;
+    min-width: 169px;
     height: 56px;
     border-radius: 4px;
     box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.15);
